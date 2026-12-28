@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VistaDroid | Official Android App Store</title>
+<meta name="description" content="VistaDroid is the official website of the VistaDroid Android app store and its app installer. Learn about the project and its only official links.">
+<link rel="canonical" href="https://vistadroid-com.github.io/en/">
+<link rel="alternate" hreflang="ar" href="https://vistadroid-com.github.io/">
+<link rel="alternate" hreflang="en" href="https://vistadroid-com.github.io/en/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="VistaDroid | Official Android App Store">
+<meta property="og:description" content="The official site of VistaDroid: an Android app store and app installer.">
+<meta property="og:url" content="https://vistadroid-com.github.io/en/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 16 28 L 43 86 L 22 86 A 6 6 0 0 1 16 80 Z' fill='%232563EB'/%3E%3Cpath d='M 28 14 L 58 14 L 43 44 Z' fill='%232563EB'/%3E%3Cpath d='M 76.3 25.4 A 36 36 0 0 1 50 86 L 47 86 Z' fill='%232563EB'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --blue-soft: #DBEAFE;
+    --text: #0F172A;
+    --muted: #475569;
+    --bg: #FFFFFF;
+    --soft: #F8FAFC;
+    --line: #E2E8F0;
+    --glow: rgba(37, 99, 235, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --bg: #0B1220;
+      --soft: #111B2E;
+      --line: #1E293B;
+      --blue-soft: #1E3A8A;
+      --glow: rgba(59, 130, 246, .18);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 21px; letter-spacing: .2px; }
+  .brand .logo { width: 38px; height: 38px; border-radius: 11px; background: var(--blue-soft); display: grid; place-items: center; }
+  .brand .logo svg { width: 26px; height: 26px; }
+  .brand .droid { color: var(--blue); }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  nav a { text-decoration: none; color: var(--muted); font-size: 15px; padding: 6px 10px; border-radius: 8px; }
+  nav a:hover { color: var(--blue); background: var(--glow); }
+  nav a.lang { color: var(--blue); font-weight: 700; border: 1px solid var(--line); margin-inline-start: 6px; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 88px 0 72px; text-align: center;
+    background:
+      radial-gradient(900px 420px at 50% -10%, var(--glow), transparent 70%),
+      var(--bg);
+  }
+  .hero .mark { width: 104px; height: 104px; margin: 0 auto 26px; display: block; filter: drop-shadow(0 10px 24px var(--glow)); }
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
+  .hero h1 .droid { color: var(--blue); }
+  .hero p.lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; border: 2px solid var(--blue); transition: .2s ease; }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px var(--glow); }
+  .btn.primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-1px); }
+  .btn.ghost { color: var(--blue); background: transparent; }
+  .btn.ghost:hover { background: var(--glow); }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section.alt { background: var(--soft); }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .kicker { color: var(--blue); font-weight: 700; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; }
+  section h2 { font-size: 30px; margin: 6px 0 10px; line-height: 1.3; }
+  section p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: .2s ease; }
+  .card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .card .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--blue-soft); display: grid; place-items: center; margin-bottom: 16px; color: var(--blue); }
+  .card .ico svg { width: 24px; height: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .notice { background: var(--bg); border: 1px solid var(--line); border-inline-start: 4px solid var(--blue); padding: 20px 22px; border-radius: 14px; margin-top: 26px; }
+  .notice p { margin: 0; }
+  .notice strong { color: var(--blue); }
+
+  ul.links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  ul.links a { display: flex; flex-direction: column; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); background: var(--bg); transition: .2s ease; height: 100%; }
+  ul.links a:hover { border-color: var(--blue); box-shadow: 0 6px 18px var(--glow); }
+  ul.links a strong { color: var(--text); }
+  ul.links small { color: var(--muted); font-size: 14px; }
+
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .contact div { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: var(--bg); }
+  .contact span { display: block; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+  .contact strong { font-size: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer .brand { font-size: 18px; }
+  footer .brand .logo { width: 32px; height: 32px; border-radius: 9px; }
+  footer .brand .logo svg { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">
+      <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M 16 28 L 43 86 L 22 86 A 6 6 0 0 1 16 80 Z" fill="#2563EB"/>
+        <path d="M 28 14 L 58 14 L 43 44 Z" fill="#2563EB"/>
+        <path d="M 76.3 25.4 A 36 36 0 0 1 50 86 L 47 86 Z" fill="#2563EB"/>
+      </svg></span>
+      <span>Vista<span class="droid">Droid</span></span>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#official">Official links</a>
+      <a href="#contact">Contact</a>
+      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="VistaDroid logo">
+        <path d="M 16 28 L 43 86 L 22 86 A 6 6 0 0 1 16 80 Z" fill="#2563EB"/>
+        <path d="M 28 14 L 58 14 L 43 44 Z" fill="#2563EB"/>
+        <path d="M 76.3 25.4 A 36 36 0 0 1 50 86 L 47 86 Z" fill="#2563EB"/>
+      </svg>
+      <span class="eyebrow">Official website</span>
+      <h1>Welcome to <span class="droid">VistaDroid</span></h1>
+      <p class="lead">VistaDroid is an Arabic-born project for Android apps. It includes an app store for browsing and downloading apps, and an installer that helps you install APK, XAPK, APKM and APKS files easily.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://vistadroid.com/en/">Visit the official site</a>
+        <a class="btn ghost" href="#about">Learn about the project</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Who we are</div>
+        <h2>About the project</h2>
+      </div>
+      <p>VistaDroid is an independent project that aims to offer a clear and organized way to browse and download Android apps. We show the details of every app openly, including the file format, version and source, and we work to keep the site free of misleading information.</p>
+      <p>Our team develops the website and its apps with a focus on clarity and ease of use, and supports several languages: Arabic, English, Russian and Spanish.</p>
+      <div class="notice">
+        <p><strong>Important notice:</strong> VistaDroid is the official name of this website and project only. The official domain is <strong>vistadroid.com</strong>. If you find results or websites that use the same name or present themselves as "VistaDroid" without being linked to this domain, they are not part of our project and we are not responsible for them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">What we offer</div>
+        <h2>Our products</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3>VistaDroid Store</h3>
+          <p>A store for browsing and downloading apps, with clear information about each app and its versions.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+          <h3>VistaDroid Installer</h3>
+          <p>An installer for APK, XAPK, APKM, APKS and more. It runs directly on your device and checks for app updates.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></div>
+          <h3>Official website</h3>
+          <p>A web interface for browsing apps in several languages, with pages for privacy, terms, disclaimer and copyright policy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="official" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Trust</div>
+        <h2>Official links</h2>
+        <p class="muted">These are the only official channels of the VistaDroid project:</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://vistadroid.com/en/"><strong>Official website</strong><small>vistadroid.com</small></a></li>
+        <li><a href="https://vistadroid.com/privacy-policy/"><strong>Privacy policy</strong><small>vistadroid.com/privacy-policy</small></a></li>
+        <li><a href="https://vistadroid.com/terms-of-use/"><strong>Terms of use</strong><small>vistadroid.com/terms-of-use</small></a></li>
+        <li><a href="https://vistadroid.com/disclaimer/"><strong>Disclaimer</strong><small>vistadroid.com/disclaimer</small></a></li>
+        <li><a href="https://t.me/VistaDroid"><strong>Official Telegram channel</strong><small>t.me/VistaDroid</small></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Contact</div>
+        <h2>Contact us</h2>
+      </div>
+      <div class="contact">
+        <div>
+          <span>General enquiries</span>
+          <strong>info[@]vistadroid.com</strong>
+        </div>
+        <div>
+          <span>Copyright requests (DMCA)</span>
+          <strong>dmca[@]vistadroid.com</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M 16 28 L 43 86 L 22 86 A 6 6 0 0 1 16 80 Z" fill="#2563EB"/>
+        <path d="M 28 14 L 58 14 L 43 44 Z" fill="#2563EB"/>
+        <path d="M 76.3 25.4 A 36 36 0 0 1 50 86 L 47 86 Z" fill="#2563EB"/>
+      </svg></span>
+      <span>Vista<span class="droid">Droid</span></span>
+    </a>
+    <span>© 2026 VistaDroid. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
